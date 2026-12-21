@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import socket
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -26,6 +27,8 @@ def tcp_probe(host, port, timeout=2.0):
 
 
 def http_probe(url, timeout=2.0, ok_statuses=(200, 204, 301, 302)):
+    if urllib.parse.urlparse(str(url)).scheme.lower() not in {"http", "https"}:
+        return False
     try:
         request = urllib.request.Request(url, method="GET")
         with urllib.request.urlopen(request, timeout=timeout) as response:
